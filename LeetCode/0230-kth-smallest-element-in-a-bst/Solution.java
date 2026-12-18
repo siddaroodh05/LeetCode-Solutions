@@ -14,22 +14,25 @@
  * }
  */
 class Solution {
+    int kthsmallest=0;
     int count=0;
-    int val=0;
     public int kthSmallest(TreeNode root, int k) {
 
-        dfs(root,k);
-        return val;
-
+        solve(root,k);
+        return kthsmallest;
+        
     }
-    void  dfs(TreeNode node, int k){
-        if(node==null ||count>=k)return;
-        dfs(node.left,k);
-        count=count+1;
-        if(count==k){
-            val=node.val;
-            return; 
+
+    void solve(TreeNode node,int k){
+        if(node==null || count>k)return ;
+
+        solve(node.left,k);
+        count++;
+        if(count==k)
+        {
+        kthsmallest=node.val;
+        return;
         }
-        dfs(node.right,k);
+        solve(node.right,k);
     }
 }
