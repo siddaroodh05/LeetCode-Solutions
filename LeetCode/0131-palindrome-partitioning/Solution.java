@@ -1,34 +1,36 @@
 class Solution {
     public List<List<String>> partition(String s) {
-
         List<List<String>> ans=new ArrayList<>();
-        backtrack(0,s,new ArrayList<>(),ans);
-        return ans;
 
+        solve(s,0,ans,new ArrayList<>());
+        return ans;
         
     }
-    void backtrack(int start,String s,List<String> palindromelist,List<List<String>> ans){
-        if(start == s.length()){
-            ans.add(new ArrayList<>(palindromelist));
+    void solve(String s,int start, List<List<String>> ans,List<String> curr){
+
+        if(start==s.length()){
+            ans.add(new ArrayList<>(curr));
             return;
         }
 
-        for(int i=start;i<s.length();i++){
-            if(!ispalindrome(start,i,s))continue;
-            String part=s.substring(start,i+1);
-            palindromelist.add(part);
-            backtrack(i+1,s,palindromelist,ans);
-            palindromelist.remove(palindromelist.size()-1);
-        }
-    }
-    boolean ispalindrome(int start,int i,String s){
+        for(int i = start; i < s.length(); i++){
 
-        while(start<i){
-            if(s.charAt(start)!=s.charAt(i))return false;
+            if(!ispal(start,i,s))continue;
+            String part=s.substring(start,i+1);
+            curr.add(part);
+            solve(s,i+1,ans,curr);
+            curr.remove(curr.size()-1);   
+        }
+
+    }
+
+    boolean ispal(int start,int end,String s){
+
+        while(start<end){
+            if(s.charAt(start)!=s.charAt(end))return false;
             start++;
-            i--;
+            end--;
         }
         return true;
     }
 }
-
